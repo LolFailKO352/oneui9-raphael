@@ -30,7 +30,8 @@ ls -lh /tmp/mnt_sys/system/framework/telephony-common.jar \
        /tmp/mnt_sys/system/etc/audio_policy_configuration_sec.xml \
        /tmp/mnt_sys/system/app/OneUI9Updater/OneUI9Updater.apk \
        /tmp/mnt_sys/system/app/KernelSUNextManager/KernelSUNextManager.apk \
-       /tmp/mnt_sys/system/app/KernelSUNextManager/lib/arm64/libkernelsu.so
+       /tmp/mnt_sys/system/app/KernelSUNextManager/lib/arm64/libkernelsu.so \
+       /tmp/mnt_sys/system/priv-app/DressRoom/DressRoom.apk
 test ! -d /tmp/mnt_prod/priv-app/MiuiCamera && echo "PROD_CAM_MOVED=OK"
 test ! -d /tmp/mnt_sys/system/priv-app/NetworkDiagnostic && echo "NETDIAG_REMOVED=OK"
 test ! -d /tmp/mnt_sys/system/priv-app/BeaconManager && echo "BEACON_REMOVED=OK"
