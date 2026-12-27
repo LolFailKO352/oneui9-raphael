@@ -20,15 +20,17 @@ chmod 0755 "$APP_DIR"
 chmod 0644 "$APP_DIR/OneUI9Updater.apk"
 setfattr -n security.selinux -v "u:object_r:system_file:s0" "$APP_DIR" "$APP_DIR/OneUI9Updater.apk"
 
-echo "=== 2. Preinstall matching KernelSU-Next Manager v3.2.0 (kwlkkw.odbaum.pebxnq) ==="
+echo "=== 2. Preinstall matching KernelSU-Next Manager v3.2.0 (kwlkkw.odbaum.pebxnq) + arm64 libs ==="
 KSU_DIR="$SYS/app/KernelSUNextManager"
 rm -rf "$KSU_DIR"
-mkdir -p "$KSU_DIR"
+mkdir -p "$KSU_DIR/lib/arm64"
 cp -f "$KSUN_APK" "$KSU_DIR/KernelSUNextManager.apk"
-chown 0:0 "$KSU_DIR" "$KSU_DIR/KernelSUNextManager.apk"
-chmod 0755 "$KSU_DIR"
-chmod 0644 "$KSU_DIR/KernelSUNextManager.apk"
-setfattr -n security.selinux -v "u:object_r:system_file:s0" "$KSU_DIR" "$KSU_DIR/KernelSUNextManager.apk"
+unzip -q -j -o "$KSUN_APK" "lib/arm64-v8a/*.so" -d "$KSU_DIR/lib/arm64"
+chown -R 0:0 "$KSU_DIR"
+chmod 0755 "$KSU_DIR" "$KSU_DIR/lib" "$KSU_DIR/lib/arm64"
+chmod 0644 "$KSU_DIR/KernelSUNextManager.apk" "$KSU_DIR/lib/arm64/"*.so
+setfattr -n security.selinux -v "u:object_r:system_file:s0" "$KSU_DIR" "$KSU_DIR/lib" "$KSU_DIR/lib/arm64" "$KSU_DIR/KernelSUNextManager.apk" "$KSU_DIR/lib/arm64/"*.so
+ls -lh "$KSU_DIR/lib/arm64/"
 
 echo "=== 3. Replace kqvdie.zeykvw.hpbcyd with kwlkkw.odbaum.pebxnq in allowed-system-preload-apps.xml ==="
 sed -i '/package="kqvdie\.zeykvw\.hpbcyd"/d' "$XML"
