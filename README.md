@@ -1,5 +1,7 @@
 # One UI 9.0 (`SM-S948B` / Android 17) for Xiaomi Redmi K20 Pro / Mi 9T Pro (`raphael`)
 
+[![Sponsor LolFailKO352 on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/LolFailKO352)
+
 Experimental port of **Samsung One UI 9.0 (Android 17, SDK 37, Galaxy S26 Ultra `SM-S948B` EUX)** for **Xiaomi Redmi K20 Pro / Mi 9T Pro (`raphael`, SM8150)**, running over untouched stock `vendor`/`odm` partitions with a custom **Linux 4.14.357 (KernelSU-Next v3.2.0 + SuSFS v2.1.0 + UVC webcam + NFLOG)** kernel.
 
 > **Note:** `raphael` uses retrofitted dynamic partitions (`ro.boot.super_partition=system`).
@@ -57,3 +59,9 @@ For manual flashing:
 - `updater/` — Source code for the native Settings-integrated `OneUI9Updater.apk` (pure Android SDK API 35, no external dependencies)
 - `scripts/` — Build, patch, repack, and hybrid flashable ZIP generation scripts
 - **Releases** — Flashable ZIP packages (`YYYY.MM.DD`), `SHA256SUMS.txt`, and `update.json`
+
+## Support & Sponsor
+
+If you find this port useful and would like to support ongoing development, consider sponsoring on [GitHub Sponsors](https://github.com/sponsors/LolFailKO352).
+
+[![Sponsor LolFailKO352 on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/LolFailKO352)
