@@ -13,6 +13,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <queries>
+        <package android:name="kwlkkw.odbaum.pebxnq" />
         <package android:name="kqvdie.zeykvw.hpbcyd" />
         <package android:name="com.rifsxd.ksunext" />
         <package android:name="me.weishu.kernelsu" />

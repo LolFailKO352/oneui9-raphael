@@ -14,7 +14,7 @@ Experimental port of **Samsung One UI 9.0 (Android 17, SDK 37, Galaxy S26 Ultra 
 - **USB Webcam Support:** Custom kernel `4.14.357-KSUN-SuSFS-UVC-NFLOG` with UVC webcam gadget support (`/dev/video*`).
 - **Setup Wizard:** `SecSetupWizard_Global`, `SetupWizard`, and `GoogleRestore` included.
 - **SIM / Cellular:** Registers on LTE (`T-Mobile CZ`, `IN_SERVICE`, 4/4 bars).
-- **Preinstalled KernelSU-Next Manager:** Included in `/system/app/KernelSUNextManager/` (`kqvdie.zeykvw.hpbcyd`, v3.4.2-spoofed).
+- **Preinstalled KernelSU-Next Manager:** Included in `/system/app/KernelSUNextManager/` (`kwlkkw.odbaum.pebxnq`, `v3.2.0-spoofed`, exact match for kernel `KSU_VERSION=33130` / `v3.2.0` + `SUSFS v2.1.0`).
 - **Native Settings-Integrated GitHub OTA Updater (Settings -> Software update):**
   - Integrated directly into Samsung's native **Settings -> Software update** row (`top_level_software_update` via `com.wssyncmldm` + `com.idm.fotaagent.enabler.ui.userinit.UserInitEntryActivity` alias, authentic icon & layout, native back chevron, no app drawer clutter, no `SecSettings.apk` re-signing).
   - Pure Android SDK (API 35) DayNight AMOLED UI styled to match One UI 9.
@@ -28,7 +28,7 @@ Experimental port of **Samsung One UI 9.0 (Android 17, SDK 37, Galaxy S26 Ultra 
 - **Removed Bloat / Crashing APKs:** Removed 23 unnecessary/crashing directories including `BluetoothAgent`, `BeaconManager`, and `NetworkDiagnostic`.
 - **`telephony-common.jar`:** Patched `GsmCdmaPhone.isUiccApplicationsEnabled()` and `PhoneSwitcherForMultiSim.handleRilCommands()`.
 - **`MiuiCamera`:** Moved from `/product/priv-app` to `/system/priv-app` with priv-app permissions XML and 7 Xiaomi `.so` libraries.
-- **Built-in OTA Updater + KernelSU-Next Manager:** Added `OneUI9Updater.apk` (`com.wssyncmldm`) and `KernelSUNextManager.apk` (`kqvdie.zeykvw.hpbcyd`) to `/system/app/`.
+- **Built-in OTA Updater + KernelSU-Next Manager:** Added `OneUI9Updater.apk` (`com.wssyncmldm`) and matching `KernelSUNextManager.apk` (`v3.2.0-spoofed`, `kwlkkw.odbaum.pebxnq`) to `/system/app/`.
 
 ## Known Limitations
 - **Display Refresh Rate — 60 Hz Hardware Limit:** The `EA8076` panel DTS sets `qcom,mdss-dsi-panel-framerate = <60>` (`supportedModes` reports only `60.000004 Hz`). 90 Hz and 120 Hz are not supported by this hardware.

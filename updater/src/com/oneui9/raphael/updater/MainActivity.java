@@ -394,7 +394,7 @@ public class MainActivity extends Activity {
     }
 
     private Intent findKsuManagerIntent() {
-        String[] pkgs = {"kqvdie.zeykvw.hpbcyd", "com.rifsxd.ksunext", "me.weishu.kernelsu"};
+        String[] pkgs = {"kwlkkw.odbaum.pebxnq", "kqvdie.zeykvw.hpbcyd", "com.rifsxd.ksunext", "me.weishu.kernelsu"};
         PackageManager pm = getPackageManager();
         for (String pkg : pkgs) {
             Intent i = pm.getLaunchIntentForPackage(pkg);
