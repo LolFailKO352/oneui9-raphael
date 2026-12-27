@@ -103,6 +103,9 @@ public class MainActivity extends Activity {
         });
         if (auto) scheduleDailyCheck(this);
 
+        View btnBack = findViewById(R.id.btn_back);
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
+
         findViewById(R.id.row_repo).setOnClickListener(v ->
                 openUrl("https://github.com/" + repo + "/releases"));
 

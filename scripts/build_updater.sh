@@ -21,6 +21,7 @@ echo "[2/5] aapt2 link..."
   -I "$AJAR" \
   --manifest "$SRC/AndroidManifest.xml" \
   --java "$WORK/gen" \
+  --custom-package com.oneui9.raphael.updater \
   --auto-add-overlay \
   "$WORK/res.zip"
 

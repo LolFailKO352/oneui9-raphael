@@ -27,6 +27,7 @@ ls -lh /tmp/mnt_sys/system/framework/telephony-common.jar \
        /tmp/mnt_sys/system/priv-app/MiuiCamera/MiuiCamera.apk \
        /tmp/mnt_sys/system/priv-app/MiuiCamera/lib/arm64/libcamera_algoup_jni.xiaomi.so \
        /tmp/mnt_sys/system/etc/permissions/privapp-permissions-miuicamera.xml \
+       /tmp/mnt_sys/system/etc/audio_policy_configuration_sec.xml \
        /tmp/mnt_sys/system/app/OneUI9Updater/OneUI9Updater.apk
 test ! -d /tmp/mnt_prod/priv-app/MiuiCamera && echo "PROD_CAM_MOVED=OK"
 test ! -d /tmp/mnt_sys/system/priv-app/NetworkDiagnostic && echo "NETDIAG_REMOVED=OK"

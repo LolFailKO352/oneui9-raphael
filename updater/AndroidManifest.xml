@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.oneui9.raphael.updater"
+    package="com.wssyncmldm"
     android:versionCode="20261227"
     android:versionName="2026.12.27">
 
@@ -22,26 +22,38 @@
         android:usesCleartextTraffic="false">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.oneui9.raphael.updater.MainActivity"
             android:exported="true"
             android:launchMode="singleTop">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+            <intent-filter android:priority="100">
+                <action android:name="android.settings.SYSTEM_UPDATE_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <intent-filter>
-                <action android:name="android.settings.SYSTEM_UPDATE_SETTINGS" />
+                <action android:name="com.samsung.settings.SOFTWARE_UPDATE_SETTINGS" />
+                <action android:name="sec.fota.action.SOFTWARE_UPDATE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
+        <!-- Native Samsung One UI 9 Settings entry: Settings -> Software update -->
+        <activity-alias
+            android:name="com.idm.fotaagent.enabler.ui.userinit.UserInitEntryActivity"
+            android:exported="true"
+            android:targetActivity="com.oneui9.raphael.updater.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
         <service
-            android:name=".UpdateCheckJobService"
+            android:name="com.oneui9.raphael.updater.UpdateCheckJobService"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver
-            android:name=".BootReceiver"
+            android:name="com.oneui9.raphael.updater.BootReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>

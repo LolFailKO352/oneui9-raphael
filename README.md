@@ -1,42 +1,46 @@
-# One UI 9.0 (SM-S948B / Android 17) for Xiaomi Redmi K20 Pro / Mi 9T Pro (`raphael`)
+# One UI 9.0 (`SM-S948B` / Android 17) for Xiaomi Redmi K20 Pro / Mi 9T Pro (`raphael`)
 
-Port Samsung **One UI 9.0 (Android 17, SDK 37, Galaxy S26 Ultra `SM-S948B` EUX)** pro Xiaomi Redmi K20 Pro / Mi 9T Pro (`raphael`, SM8150) s vlastním kernelem **Linux 4.14.357 (KernelSU-Next + SuSFS + UVC webcam + NFLOG)**.
+Experimental port of **Samsung One UI 9.0 (Android 17, SDK 37, Galaxy S26 Ultra `SM-S948B` EUX)** for **Xiaomi Redmi K20 Pro / Mi 9T Pro (`raphael`, SM8150)**, running on top of untouched stock `vendor`/`odm` partitions with a custom **Linux 4.14.357 (KernelSU-Next + SuSFS + UVC webcam + NFLOG)** kernel.
 
-> ⚠️ **Poznámka:** Experimentální port stavěný nad původními `vendor`/`odm` oddíly (`raphael` retrofitted dynamic partitions: `ro.boot.super_partition=system`).
+> **Note:** `raphael` uses retrofitted dynamic partitions (`ro.boot.super_partition=system`). This port is experimental and actively iterated.
 
-## Stav funkcí (Build #16 / `2026.12.27` — ověřeno na `raphael`)
-- **Boot & stabilita:** Bootuje ~32 s, `system_server` stabilní (`Watchdog !@Sync: 2..8`, heap 66/153 MB, žádné ANR ani soft-rebooty)
-- **Nastavení:** Všechny testované obrazovky (`SETTINGS`, `WIFI`, `BLUETOOTH`, `SECURITY`, `DEVICE_INFO`) se otevírají bez pádů a bez zamrzání
-- **Displej:** `1080x2340 @ 420 dpi`
-- **Audio:** `audioserver` + `android.hardware.audio.service` běží, `STREAM_MUSIC` směruje na `speaker` (`audio_effects_sec.xml`)
-- **Fotoaparát & vysouvací kamerka:** Leica Camera (`com.android.camera`) se Samsung ikonou v `/system/priv-app/MiuiCamera` se spouští bez `UnsatisfiedLinkError`; `PopupCameraDaemon` běží
-- **Optický FOD:** Zarovnaný na hardwarové souřadnice `Rect(445, 1931 - 634, 2120)` (`190×190`), `fod_lightd` běží, `HAL deaths: 0`
-- **USB webkamera:** Kernel `4.14.357-KSUN-SuSFS-UVC-NFLOG` s UVC a `/dev/video*`
-- **Setup Wizard:** `SecSetupWizard_Global`, `SetupWizard` a `GoogleRestore` přítomny
-- **SIM / síť:** Registrace na `T-Mobile CZ` LTE `IN_SERVICE` (4/4 čárky)
-- **OTA Updater (`Aktualizace softwaru` / `Software update`):**
-  - Vestavěná aplikace ve stylu One UI 9 (`updater/`, čisté Android SDK API 35, dark/light DayNight)
-  - Kontroluje nejnovější release na `LolFailKO352/oneui9-raphael` přes GitHub Releases API (`update.json` + `.zip` / `.zip.001..NNN` + `SHA256SUMS.txt`)
-  - Stažené rozdělené části sama spojí, ověří `SHA-256` a přes KernelSU-Next `su` zapíše `/cache/recovery/openrecoveryscript` pro instalaci v OrangeFox recovery
-  - Allowlistována v `/system/etc/sysconfig/allowed-system-preload-apps.xml` a přiložena v `/system/app/OneUI9Updater/OneUI9Updater.apk`
+## Feature Status (Build #16 / `2026.12.27` — verified on `raphael`)
+- **Boot & Stability:** Boots in ~32 s; `system_server` stays healthy (`Watchdog !@Sync: 2..8`, heap 66/153 MB, zero ANRs or Watchdog soft-reboots).
+- **Settings:** Tested Settings sub-menus (`SETTINGS`, `WIFI`, `BLUETOOTH`, `SECURITY`, `DEVICE_INFO`) open cleanly with no crashes or freezes.
+- **Display:** `1080x2340 @ 420 dpi`.
+- **Camera & Pop-up Front Camera:** Leica Camera (`com.android.camera`) with the Samsung Camera icon lives in `/system/priv-app/MiuiCamera` with 7 Xiaomi `.so` libraries and launches cleanly (`CAMERA_RUNNING=OK`); `PopupCameraDaemon` runs.
+- **Optical FOD:** Aligned to hardware coordinates `Rect(445, 1931 - 634, 2120)` (`190x190`), `fod_lightd` running, `HAL deaths: 0`.
+- **Audio:** Basic speaker output works via `audioserver` / `audio_effects_sec.xml` (see Known Limitations — audio tuning/routing quirks are currently being investigated).
+- **USB Webcam Support:** Custom kernel `4.14.357-KSUN-SuSFS-UVC-NFLOG` with UVC webcam gadget support (`/dev/video*`).
+- **Setup Wizard:** `SecSetupWizard_Global`, `SetupWizard`, and `GoogleRestore` included.
+- **SIM / Cellular:** Registers on LTE (`T-Mobile CZ`, `IN_SERVICE`, 4/4 bars).
+- **Built-in One UI 9 GitHub OTA Updater (Settings -> Software update):**
+  - Integrated directly into the native Samsung **Settings -> Software update** entry (`top_level_software_update` / `com.wssyncmldm` + `com.idm.fotaagent.enabler.ui.userinit.UserInitEntryActivity` alias, no launcher drawer clutter, no `SecSettings.apk` re-signing required).
+  - Pure Android SDK (API 35) DayNight AMOLED UI styled to match One UI 9 Settings, with a native back button.
+  - Checks `https://api.github.com/repos/LolFailKO352/oneui9-raphael/releases/latest`, supports split GitHub Release assets (`.zip.001`, `.zip.002`, ...), merges them, verifies `SHA-256`, and writes `/cache/recovery/openrecoveryscript` for automatic installation via OrangeFox recovery (requires KernelSU-Next root).
 
-## Opravy v Build #16 (`2026.12.27`)
-- **`com.android.bt.apex`:** Opraven deadlock v `BluetoothManagerService.getSecBTAIDLServiceMockable()` (`waitForService` → `checkService` pro chybějící `ISehBluetooth/default`) a `initSecBluetoothService()`, odstraněny staré BT OAT/VDEX soubory. `dumpsys bluetooth_manager` nyní odpovídá okamžitě (`rc=0`) a neblokuje `system_server`.
-- **`libsec_wvkprov_serverHal.so`:** Odstraněno nekonečné čekání na chybějící `ISehWidevineKeyProv/default`.
-- **Odstraněný bloat / padající balíky:** 23 nepotřebných adresářů včetně `BluetoothAgent`, `BeaconManager` a `NetworkDiagnostic`.
-- **`telephony-common.jar`:** Patche `GsmCdmaPhone.isUiccApplicationsEnabled()` a `PhoneSwitcherForMultiSim.handleRilCommands()`.
-- **`MiuiCamera`:** Přesun z `/product/priv-app` do `/system/priv-app` s permissions XML a 7 Xiaomi `.so` knihovnami.
+## Changes in Build #16 (`2026.12.27`)
+- **`com.android.bt.apex`:** Patched `BluetoothManagerService.getSecBTAIDLServiceMockable()` (`waitForService` -> `checkService` for missing `ISehBluetooth/default`) and `initSecBluetoothService()`, removed stale BT OAT/VDEX files. `dumpsys bluetooth_manager` now responds immediately (`rc=0`) instead of deadlocking `system_server`.
+- **`libsec_wvkprov_serverHal.so`:** Patched blocking `AServiceManager_waitForService` call for missing `ISehWidevineKeyProv/default`.
+- **Removed Bloat / Crashing APKs:** Removed 23 unnecessary/crashing directories including `BluetoothAgent`, `BeaconManager`, and `NetworkDiagnostic`.
+- **`telephony-common.jar`:** Patched `GsmCdmaPhone.isUiccApplicationsEnabled()` and `PhoneSwitcherForMultiSim.handleRilCommands()`.
+- **`MiuiCamera`:** Moved from `/product/priv-app` to `/system/priv-app` with priv-app permissions XML and 7 Xiaomi `.so` libraries.
+- **Native Settings OTA Integration:** Built `OneUI9Updater.apk` under package `com.wssyncmldm` so Samsung's native **Settings -> Software update** row launches our GitHub OTA Updater directly.
 
-## Známá omezení (férově)
-- **Obnovovací frekvence displeje — max. 60 Hz:** Panel `EA8076` má v DTS hardwarový limit `qcom,mdss-dsi-panel-framerate = <60>` (`supportedModes` hlásí pouze `60.000004 Hz`). 90 Hz / 120 Hz není na tomto hardwaru podporováno.
-- **Zámek obrazovky / FRP:** Při přechodu z předchozí ROM může zůstat aktivní Factory Reset Protection (`FRP state: true`, oddíl `/dev/block/bootdevice/by-name/frp`). Android v tom případě bezpečnostně blokuje nastavení nového PINu/zámku, dokud uživatel neprojde ověřením předchozího účtu/PINu v Setup Wizardu.
-- **Mobilní data:** SIM se registruje do LTE (`T-Mobile CZ`, `IN_SERVICE`, `dataAllowed=true`), ale vendor `IRadio@1.4` `qcrild` aktuálně vrací `SETUP_DATA_CALL ERROR_UNSPECIFIED(0xffff)` pro datové PDP kontexty (`internet.t-mobile.cz` i `IMS`).
-- **Bluetooth:** Nezpůsobuje již deadlock `system_server`, ale kvůli chybějícímu Samsung VaultKeeperu (`bt_btif_storage: vkSupport = true`) končí inicializace na `BLE_START_TIMEOUT` (20 s).
-- **KernelSU-Next `su`:** Je potřeba explicitně povolit pro `Aktualizace softwaru` v KernelSU-Next Manageru, aby fungovala automatická instalace přes `OpenRecoveryScript`.
+## Known Limitations
+- **Display Refresh Rate — 60 Hz Hardware Limit:** The `EA8076` panel DTS specifies `qcom,mdss-dsi-panel-framerate = <60>` (`supportedModes` reports only `60.000004 Hz`). 90 Hz and 120 Hz are not supported on this hardware.
+- **Screen Lock / FRP:** If Factory Reset Protection (`FRP state: true` on `/dev/block/bootdevice/by-name/frp`) remains active from a previous ROM, Android blocks setting a new PIN/lock until the original Google account or previous PIN is verified in Setup Wizard.
+- **Mobile Data:** The SIM registers on LTE (`T-Mobile CZ`, `IN_SERVICE`, `dataAllowed=true`), but vendor `IRadio@1.4` `qcrild` currently returns `SETUP_DATA_CALL ERROR_UNSPECIFIED(0xffff)` for PDP contexts (`internet.t-mobile.cz` and `IMS`).
+- **Bluetooth:** No longer deadlocks `system_server`, but without Samsung VaultKeeper (`bt_btif_storage: vkSupport = true`) initialization hits `BLE_START_TIMEOUT` (20 s).
+- **Audio Quirks:** Speaker audio works, but audio routing/effects are currently being diagnosed and tuned.
+- **KernelSU-Next Root:** Root must be explicitly granted to **Software update** (`com.wssyncmldm`) in KernelSU-Next Manager for automatic `OpenRecoveryScript` flashing.
 
-## Instalace (OrangeFox recovery)
-1. Stáhněte všechny části z nejnovějšího Release (`OneUI9-S948B-raphael-2026.12.27.zip.001`, `.002`, …) a `SHA256SUMS.txt`.
-2. Spojte části do jednoho ZIP archivu a ověřte hash:
+## Installation (OrangeFox Recovery)
+Because GitHub Releases limits individual assets to **2 GiB**, the flashable ZIP is split into `.zip.001`, `.zip.002`, ... (the built-in OTA updater downloads, merges, and verifies them automatically).
+
+For manual flashing:
+1. Download all `.zip.001`, `.zip.002`, ... parts and `SHA256SUMS.txt` from the latest Release.
+2. Merge the parts and verify the checksum:
    - **Linux / macOS / Git Bash:**
      ```bash
      cat OneUI9-S948B-raphael-2026.12.27.zip.* > OneUI9-S948B-raphael-2026.12.27.zip
@@ -47,11 +51,11 @@ Port Samsung **One UI 9.0 (Android 17, SDK 37, Galaxy S26 Ultra `SM-S948B` EUX)*
      cmd /c copy /b OneUI9-S948B-raphael-2026.12.27.zip.* OneUI9-S948B-raphael-2026.12.27.zip
      Get-FileHash OneUI9-S948B-raphael-2026.12.27.zip -Algorithm SHA256
      ```
-3. Nabootujte do **OrangeFox recovery** (`raphael`) a ujistěte se, že `/dev/block/mapper/{system,system_ext,product}` mají dostatečnou velikost.
-4. Naflashujte `OneUI9-S948B-raphael-2026.12.27.zip` (vyžaduje `zstd` v recovery — OrangeFox ho má vestavěný v `/sbin/zstd`).
-5. Při **čisté instalaci z jiné ROM** proveďte v OrangeFox **Format Data → yes**, potom restartujte.
+3. Boot into **OrangeFox recovery** (`raphael`) and confirm `/dev/block/mapper/{system,system_ext,product}` have sufficient size.
+4. Flash `OneUI9-S948B-raphael-2026.12.27.zip` (uses `zstd`, built into OrangeFox at `/sbin/zstd`).
+5. On a **clean install from another ROM**, run **Format Data -> yes**, then reboot.
 
-## Struktura repozitáře
-- `updater/` — zdrojový kód aplikace `OneUI9Updater.apk` (čisté Android SDK API 35)
-- `scripts/` — skripty pro patchování One UI 9 image, sestavení updateru a tvorbu flashovatelného ZIPu
-- **Releases** — flashovatelné balíčky, `SHA256SUMS.txt` a `update.json` (tag podle data `YYYY.MM.DD`)
+## Repository Structure
+- `updater/` — Source code for the native Settings-integrated `OneUI9Updater.apk` (pure Android SDK API 35, no external dependencies)
+- `scripts/` — Build, patch, repack, and ZIP generation scripts
+- **Releases** — Flashable ZIP packages (date-versioned `YYYY.MM.DD`), `SHA256SUMS.txt`, and `update.json`
