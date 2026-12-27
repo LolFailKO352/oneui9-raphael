@@ -373,13 +373,34 @@ public class MainActivity extends Activity {
         pool.execute(() -> {
             boolean ok = UpdateChecker.scheduleRecoveryInstall(readyZip);
             if (!ok) {
-                main.post(() -> new AlertDialog.Builder(this)
-                        .setTitle(R.string.dialog_noroot_title)
-                        .setMessage(getString(R.string.dialog_noroot_msg, readyZip.getAbsolutePath()))
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show());
+                Intent ksuIntent = findKsuManagerIntent();
+                main.post(() -> {
+                    AlertDialog.Builder b = new AlertDialog.Builder(this)
+                            .setTitle(R.string.dialog_noroot_title)
+                            .setMessage(getString(R.string.dialog_noroot_msg, readyZip.getAbsolutePath()))
+                            .setPositiveButton(android.R.string.ok, null);
+                    if (ksuIntent != null) {
+                        b.setNeutralButton(R.string.btn_open_ksu, (d, w) -> {
+                            try {
+                                startActivity(ksuIntent);
+                            } catch (Exception ignored) {
+                            }
+                        });
+                    }
+                    b.show();
+                });
             }
         });
+    }
+
+    private Intent findKsuManagerIntent() {
+        String[] pkgs = {"kqvdie.zeykvw.hpbcyd", "com.rifsxd.ksunext", "me.weishu.kernelsu"};
+        PackageManager pm = getPackageManager();
+        for (String pkg : pkgs) {
+            Intent i = pm.getLaunchIntentForPackage(pkg);
+            if (i != null) return i;
+        }
+        return null;
     }
 
     private void openUrl(String url) {

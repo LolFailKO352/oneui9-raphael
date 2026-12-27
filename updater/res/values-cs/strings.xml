@@ -44,7 +44,8 @@
     <string name="dialog_install_pos">Nainstalovat a restartovat</string>
     <string name="dialog_install_neg">Později</string>
     <string name="dialog_noroot_title">Vyžadováno oprávnění root</string>
-    <string name="dialog_noroot_msg">Nepodařilo se zapsat OpenRecoveryScript automaticky. Povolte aplikaci root v KernelSU-Next Manageru nebo soubor nainstalujte ručně v OrangeFox z cesty:\n\n%1$s</string>
+    <string name="dialog_noroot_msg">Stažení i ověření SHA-256 funguje bez rootu, ale automatický zápis OpenRecoveryScript vyžaduje root. Povolte root pro Aktualizace softwaru (com.wssyncmldm) v KernelSU-Next Manageru, nebo soubor nainstalujte ručně v OrangeFox z cesty:\n\n%1$s</string>
+    <string name="btn_open_ksu">Otevřít KernelSU-Next</string>
     <string name="notif_channel">Aktualizace softwaru</string>
     <string name="notif_title">Je dostupná aktualizace One UI 9</string>
     <string name="notif_text">Verze %1$s je připravena ke stažení z GitHubu.</string>

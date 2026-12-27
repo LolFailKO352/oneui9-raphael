@@ -44,7 +44,8 @@
     <string name="dialog_install_pos">Install &amp; reboot</string>
     <string name="dialog_install_neg">Later</string>
     <string name="dialog_noroot_title">Root permission needed</string>
-    <string name="dialog_noroot_msg">Could not write OpenRecoveryScript automatically. Grant root to Software update in KernelSU-Next Manager, or install manually in OrangeFox from:\n\n%1$s</string>
+    <string name="dialog_noroot_msg">Download and SHA-256 verification work without root, but writing OpenRecoveryScript automatically requires root. Grant root to Software update (com.wssyncmldm) in KernelSU-Next Manager, or install manually in OrangeFox from:\n\n%1$s</string>
+    <string name="btn_open_ksu">Open KernelSU-Next</string>
     <string name="notif_channel">Software updates</string>
     <string name="notif_title">One UI 9 update available</string>
     <string name="notif_text">Version %1$s is ready to download from GitHub.</string>
