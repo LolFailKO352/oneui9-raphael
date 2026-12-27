@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <path
+        android:fillColor="@color/oui_badge_bg"
+        android:pathData="M28,28m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0" />
+    <path
+        android:fillColor="@color/oui_accent"
+        android:pathData="M28,15c-0.83,0 -1.5,0.67 -1.5,1.5v13.88l-4.44,-4.44c-0.59,-0.59 -1.54,-0.59 -2.12,0s-0.59,1.54 0,2.12l7,7c0.29,0.29 0.68,0.44 1.06,0.44s0.77,-0.15 1.06,-0.44l7,-7c0.59,-0.59 0.59,-1.54 0,-2.12s-1.54,-0.59 -2.12,0l-4.44,4.44V16.5c0,-0.83 -0.67,-1.5 -1.5,-1.5z" />
+    <path
+        android:fillColor="@color/oui_accent"
+        android:pathData="M18,37.5h20c0.83,0 1.5,0.67 1.5,1.5s-0.67,1.5 -1.5,1.5H18c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5z" />
+</vector>

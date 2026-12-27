@@ -1,0 +1,16 @@
+*.img
+*.img.*
+*.zip
+*.zip.*
+*.apk
+*.jks
+*.keystore
+*.pem
+*.txt
+!SHA256SUMS.txt
+backup/
+out/
+work/
+__pycache__/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oui_bg">#000000</color>
+    <color name="oui_card">#17171A</color>
+    <color name="oui_accent">#3E91FF</color>
+    <color name="oui_accent_dark">#1A6EE0</color>
+    <color name="oui_btn_sec_bg">#29292E</color>
+    <color name="oui_btn_sec_text">#F0F0F5</color>
+    <color name="oui_text_primary">#FAFAFC</color>
+    <color name="oui_text_secondary">#9E9FA6</color>
+    <color name="oui_divider">#2B2B30</color>
+    <color name="oui_badge_bg">#112A46</color>
+    <color name="oui_badge_text">#66B2FF</color>
+    <color name="oui_ok">#22C55E</color>
+    <color name="oui_warn">#F59E0B</color>
+    <color name="oui_progress_track">#2E3036</color>
+</resources>
