@@ -27,7 +27,7 @@
 | **Kernel** | `4.14.357-KSUN-SuSFS-UVC-NFLOG` — UVC webcam gadget (`/dev/video*`) + NFLOG |
 | **Root / Stealth** | KernelSU-Next `v3.2.0` (`KSU_VERSION=33130`) + SuSFS `v2.1.0` + matching spoofed Manager preinstalled |
 | **Display** | `1080×2340 @ 420 dpi`, `ColorMode::NATIVE (0)`, **60 Hz** hardware limit (`EA8076`) |
-| **Latest Build** | **`2026.12.27`** (Build #16) — `4,322,924,118` B (`SHA-256: 61f2ed12...ac1f`) |
+| **Latest Build** | **`2026.12.27.1`** (Build #17) — `4,378,307,670` B (`SHA-256: b0e083ea...a445`) |
 
 ---
 
@@ -43,16 +43,16 @@
 | **In-Call Audio & Microphone** | ✅ Working | Verified live in real calls via `VOICEMMODE1_VSID` routing and `Built-In Mic` / `Built-In Back Mic` |
 | **Cellular (Voice / Signal)** | ✅ Working | LTE registers on `T-Mobile CZ` (`IN_SERVICE`, 4/4 bars); voice calls work |
 | **OLED Color Calibration** | ✅ Working | `ColorMode::NATIVE (0)` + `saturation=1.18` persisting across reboots |
-| **Wallpaper & Style (`DressRoom`)** | ✅ Working | Full 65 MB One UI 9 `DressRoom.apk` restored |
-| **Galaxy S8+ Live Infinity Wallpapers** | ✅ Working | 6 authentic OpenGL ES 2.0 wallpapers in the native **Live wallpapers** picker (no launcher icon, no test chart) |
+| **Wallpaper & Style (`DressRoom`)** | ✅ Working | Full 65 MB One UI 9 `DressRoom.apk`; `SepWallpaperProvider` stub fixes `Done` apply crash |
+| **Live Infinity Wallpapers (S8 / Note 8 / S9 / Note 9)** | ✅ Working | **20** OpenGL ES 2.0 live themes integrated natively in **Wallpaper and style → Featured** with `Interactive` badges & official portrait thumbnails |
+| **Mobile Data (LTE / IMS)** | ✅ Working | Fixed `IRadio@1.4` `profileId` encoding (`T-Mobile CZ`, `rmnet_data2`, `ping 1.1.1.1` 0% loss, IMS IPv6 `VALID`) |
 | **Camera (Rear / Leica)** | ✅ Working | Leica Camera (`com.android.camera`) with Samsung Camera icon + Xiaomi libs (`CAMERA_RUNNING=OK`) |
 | **Optical FOD** | ✅ Working | Aligned to `Rect(445, 1931 - 634, 2120)` (`190×190`), `fod_lightd` running, `HAL deaths: 0` |
 | **USB Webcam (UVC)** | ✅ Working | Kernel gadget support (`/dev/video*`) included in `4.14.357-KSUN-SuSFS-UVC-NFLOG` |
-| **KernelSU-Next Manager** | ✅ Working | Preinstalled `v3.2.0-spoofed` (`kwlkkw.odbaum.pebxnq`) matching kernel `KSU_VERSION=33130` |
-| **Settings-Integrated OTA Updater** | ✅ Working | Native **Settings → Software update** (`com.wssyncmldm`), rootless download + SHA-256 verification |
-| **Pop-up Front Camera** | ⚠️ Partial | Daemon runs and motor extends; missing Hall calibration / magnet offset triggers retraction (`notice = 12/18`) |
+| **KernelSU-Next Manager** | ✅ Working | Auto-reinstalled into `/data/app/` on boot after factory reset (`v3.2.0-spoofed`, `KSU_VERSION=33130`) |
+| **Settings-Integrated OTA Updater** | ✅ Working | Native **Settings → Software update** (`com.wssyncmldm`), clean release notes, rootless download + SHA-256 verification |
+| **Pop-up Front Camera** | ⚠️ Partial | 600 ms debounce + `IMotorCallback` added; missing per-unit `hall_calidata.txt` still retracts motor (`notice = 14`) |
 | **Screen Lock (PIN / Pattern)** | ⚠️ FRP-gated | Blocked on devices with active Factory Reset Protection (`FRP state: true`) until cleared via Setup Wizard |
-| **Mobile Data (LTE/IMS)** | ❌ Not working | Vendor `IRadio@1.4` `qcrild` returns `SETUP_DATA_CALL ERROR_UNSPECIFIED(0xffff)` |
 | **90 / 120 Hz Refresh Rate** | ❌ Hardware limit | `EA8076` panel DTS reports only `60.000004 Hz` |
 
 ---
@@ -69,30 +69,30 @@
 
    **Linux / macOS / Git Bash**
    ```bash
-   cat OneUI9-S948B-raphael-2026.12.27.zip.* > OneUI9-S948B-raphael-2026.12.27.zip
+   cat OneUI9-S948B-raphael-2026.12.27.1.zip.* > OneUI9-S948B-raphael-2026.12.27.1.zip
    sha256sum -c SHA256SUMS.txt
    ```
 
    **Windows (PowerShell)**
    ```powershell
-   cmd /c copy /b OneUI9-S948B-raphael-2026.12.27.zip.* OneUI9-S948B-raphael-2026.12.27.zip
-   Get-FileHash OneUI9-S948B-raphael-2026.12.27.zip -Algorithm SHA256
+   cmd /c copy /b OneUI9-S948B-raphael-2026.12.27.1.zip.* OneUI9-S948B-raphael-2026.12.27.1.zip
+   Get-FileHash OneUI9-S948B-raphael-2026.12.27.1.zip -Algorithm SHA256
    ```
 
-3. Boot into **OrangeFox Recovery** (`raphael`) and flash `OneUI9-S948B-raphael-2026.12.27.zip` (uses built-in `/sbin/zstd`).
+3. Boot into **OrangeFox Recovery** (`raphael`) and flash `OneUI9-S948B-raphael-2026.12.27.1.zip` (uses built-in `/sbin/zstd`).
 4. **Hybrid installer options:**
    - **Interactive (manual flash):** Use **Volume Up = YES / Volume Down = NO** (8 s timeout → default) to choose ROM partitions, kernel `4.14.357` + `dtbo`, and cache wipe. Selections are saved to `/sdcard/oneui9_options.conf`.
    - **Unattended (OTA / repeat flash):** Automatically skips prompts when launched via `/cache/recovery/openrecoveryscript` or when `/sdcard/oneui9_options.conf` already exists.
 5. On a **clean install from another ROM**, run **Format Data → `yes`** before rebooting.
 
 <details>
-<summary><b>Checksums for <code>2026.12.27</code></b></summary>
+<summary><b>Checksums for <code>2026.12.27.1</code></b></summary>
 
 ```text
-61f2ed12740bf3dd62cb75c0b7acf17500ff3e8b1fcd95caa16fd57d1e80ac1f  OneUI9-S948B-raphael-2026.12.27.zip
-043160af2be384432a1f1c5e5be14b0677306dab316d53637d9ae04baca7052a  OneUI9-S948B-raphael-2026.12.27.zip.001
-b53f169081d9785cd8ea14b179f9c920a21d80d96873c1d029fae770f6da94b2  OneUI9-S948B-raphael-2026.12.27.zip.002
-2be71babd866e6a7572a1e40d1aedd876db1371ca3502c0b06d21af1c603207f  OneUI9-S948B-raphael-2026.12.27.zip.003
+b0e083eaa0897e4493a08e700b996d93ae6855a6381e15b567fa6cb5a98da445  OneUI9-S948B-raphael-2026.12.27.1.zip
+873fbaef2602318e93313bf8c9b9da9682c626b9b8550801126e92a35812d857  OneUI9-S948B-raphael-2026.12.27.1.zip.001
+8b2556dc02eb86a789ec25434b309d8bf03c6948da999c060d622f26f62b04f3  OneUI9-S948B-raphael-2026.12.27.1.zip.002
+c168ef07792bbebd8975a494d60664c1d5791b4bb1dfa1b256107bbd2b80560c  OneUI9-S948B-raphael-2026.12.27.1.zip.003
 ```
 
 </details>
@@ -109,6 +109,17 @@ The port ships a lightweight **One UI 9-styled updater** (`OneUI9Updater.apk`, p
 ---
 
 ## Technical Notes
+
+<details>
+<summary><b>Summary of Build #17 (<code>2026.12.27.1</code>) additions</b></summary>
+
+- **Mobile Data (`IRadio@1.4`):** `RILUtils.IsApAssistSupported()` unconditionally returned `true` on Android 17, making Samsung's `convertToHalDataProfileWithCid14` send `(cid << 11) | profileId` (`2048`/`4098`), which stock Qualcomm `qcrild` rejected with `ERROR_UNSPECIFIED(0xffff)`. Switched `setDataProfile_1_4` and `setupDataCall_1_4` in `telephony-common.jar` to `convertToHalDataProfile14` and returned raw `profileId` from `makeProfileId`.
+- **20 Live Infinity Wallpapers in `DressRoom`:** Extracted official Galaxy Note 8 (`SM-N950F`), Galaxy S9 (`SM-G960F`), and Galaxy Note 9 (`SM-N960F`) Infinity engines alongside S8 (`SM-G950F`), patched `PendingIntent.FLAG_IMMUTABLE`, Note 8's own `glanimationutil`, S9's 8 `#return-void-no-barrier` stubs, and redirected S9/Note 9 `ElementData.loadBitmap` calls through `AstcTexture.load()` (`glCompressedTexImage2D`). Integrated all 20 themes into `wallpaper-res.apk` via `resources_info_feature.json` (v`0.0.10`) with 20 portrait H.264 400×864 MP4 thumbnails (127 KB total, `ZIP_STORED`) for `ThumbnailFoldingLoader`. Added a `SepWallpaperProvider` stub (`null` return) in `S9InfinityWallpaper.apk` so `DressRoom` (`android.uid.system`) finishes **Done** without crashing on missing `com.samsung.android.wallpaper.live.provider.sepwallpaper`.
+- **KernelSU-Next after factory reset:** Kernel `throne_tracker` only scans `/data/app/`. Added `init.raphael_ksun.rc` + `/system/bin/install_ksun_manager.sh` to run `pm install -r` from `/system/app/KernelSUNextManager/` once on boot if missing from `/data/app/`.
+- **Pop-up camera debounce:** Added a 600 ms takeback debounce (cancelled on reopen) and `IMotorCallback` logging to `system_ext/framework/popupcamera.jar` while preserving `xiaomi.sensor.free_fall` drop protection.
+- **OTA Updater (`2026.12.27.1`):** Stripped raw Markdown (`**`, `` ` ``, headings, list dashes) in the "What's new" view.
+
+</details>
 
 <details>
 <summary><b>Summary of key Build #16 fixes</b></summary>
@@ -128,11 +139,9 @@ The port ships a lightweight **One UI 9-styled updater** (`OneUI9Updater.apk`, p
 ## Known Limitations
 
 - **60 Hz hardware limit:** Panel DTS (`EA8076`) is locked to 60 Hz (`supportedModes` reports only `60.000004 Hz`).
-- **Mobile data:** LTE attaches (`IN_SERVICE`), but vendor `IRadio@1.4` `qcrild` returns `SETUP_DATA_CALL ERROR_UNSPECIFIED(0xffff)` for `internet.t-mobile.cz` and `IMS`.
 - **Screen lock & FRP:** Active FRP on `/dev/block/bootdevice/by-name/frp` blocks configuring a new PIN/lock until cleared normally via Setup Wizard.
-- **Pop-up camera Hall calibration:** Missing `/mnt/vendor/persist/sensors/hall_calidata.txt` and magnetic readings outside factory `y-axis[-1800, 3000]` cause `MI_DAEMON` to retract the motor (`notice = 12/18`). Keep away from magnets when calibrating.
+- **Pop-up camera Hall calibration:** Missing `/mnt/vendor/persist/sensors/hall_calidata.txt` and magnetic readings outside factory `y-axis[-1800, 3000]` cause `MI_DAEMON` to retract the motor (`notice = 14`). Calibration is per-device and intentionally not hardcoded in public releases.
 - **Bluetooth headset audio:** Adapter enables cleanly and scans devices; physical A2DP/HFP headset playback has not been tested end-to-end yet.
-- **Infinity wallpapers:** Only the 6 authentic **Galaxy S8+** OpenGL ES 2.0 live wallpapers are included in `2026.12.27`. Extraction and native integration of additional Galaxy S8 / Note 8 / S9 / Note 9 assets directly into Samsung's **Wallpaper and style** (`DressRoom` via `wallpaper-res.apk`) is currently being prepared for a future update.
 
 ---
 

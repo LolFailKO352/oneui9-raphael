@@ -235,7 +235,7 @@ public class MainActivity extends Activity {
         btnPrimary.setEnabled(true);
 
         String notes = (info.body == null || info.body.trim().isEmpty())
-                ? getString(R.string.no_notes) : info.body.trim();
+                ? getString(R.string.no_notes) : formatReleaseNotes(info.body.trim());
         tvReleaseNotes.setText(notes);
         cardNotes.setVisibility(View.VISIBLE);
 
@@ -269,6 +269,15 @@ public class MainActivity extends Activity {
             btnSecondary.setText(R.string.btn_open_github);
             btnSecondary.setVisibility(View.VISIBLE);
         }
+    }
+
+    private String formatReleaseNotes(String raw) {
+        String s = raw.replace("\r\n", "\n");
+        s = s.replaceAll("(?m)^#{1,6}\\s+", "");
+        s = s.replace("**", "").replace("__", "").replace("`", "");
+        s = s.replaceAll("\\[([^\\]]+)\\]\\([^)]+\\)", "$1");
+        s = s.replaceAll("(?m)^\\s*[-*]\\s+", "• ");
+        return s.trim();
     }
 
     private void onCheckError(String msg) {
