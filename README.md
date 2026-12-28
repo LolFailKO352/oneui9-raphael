@@ -27,7 +27,7 @@
 | **Kernel** | `4.14.357-KSUN-SuSFS-UVC-NFLOG` — UVC webcam gadget (`/dev/video*`) + NFLOG |
 | **Root / Stealth** | KernelSU-Next `v3.2.0` (`KSU_VERSION=33130`) + SuSFS `v2.1.0` + matching spoofed Manager preinstalled |
 | **Display** | `1080×2340 @ 420 dpi`, `ColorMode::NATIVE (0)`, **60 Hz** hardware limit (`EA8076`) |
-| **Latest Build** | **`2026.12.27.1`** (Build #17) — `4,378,307,670` B (`SHA-256: b0e083ea...a445`) |
+| **Latest Build** | **`2026.12.27.2`** (Build #18) — `4,378,305,095` B (`SHA-256: d0347926...bfd9`) |
 
 ---
 
@@ -39,12 +39,13 @@
 | **One UI Settings & Setup Wizard** | ✅ Working | `SETTINGS`, `WIFI`, `BLUETOOTH`, `SECURITY`, `DEVICE_INFO` open cleanly; `SecSetupWizard_Global` + `GoogleRestore` included |
 | **Wi-Fi** | ✅ Working | Verified live (including OTA checks and downloads) |
 | **Bluetooth** | ✅ Working | `State: ON`, `0` crashes, `A2DP Source Enabled` (`SBC`/`aptX`/`SSC`), device scanning confirmed *(headset audio playback untested)* |
-| **Media Audio & Speaker** | ✅ Working | Native `48000 Hz PCM_24_BIT_PACKED` (`Primary Output` + `Deep Buffer`, 0 underruns), mono TFA98xx tuning |
+| **Media Audio & Speaker** | ⚠️ Fix in `2026.12.27.2` | Switched `primary output` & `deep_buffer` to `PCM_16_BIT` (fixes `SoundAliveCore` rejecting `PCM_24_BIT_PACKED` / YouTube Music static & volume; verify on-device) |
+| **Settings PIN Prompt (`ConfirmLockPassword`)** | ⚠️ Fix in `2026.12.27.2` | Patched `lib.engmode.samsung.so` (`ISehEngmode/default`) to eliminate 5,003 ms main-thread freeze (verify on-device) |
 | **In-Call Audio & Microphone** | ✅ Working | Verified live in real calls via `VOICEMMODE1_VSID` routing and `Built-In Mic` / `Built-In Back Mic` |
 | **Cellular (Voice / Signal)** | ✅ Working | LTE registers on `T-Mobile CZ` (`IN_SERVICE`, 4/4 bars); voice calls work |
 | **OLED Color Calibration** | ✅ Working | `ColorMode::NATIVE (0)` + `saturation=1.18` persisting across reboots |
 | **Wallpaper & Style (`DressRoom`)** | ✅ Working | Full 65 MB One UI 9 `DressRoom.apk`; `SepWallpaperProvider` stub fixes `Done` apply crash |
-| **Live Infinity Wallpapers (S8 / Note 8 / S9 / Note 9)** | ✅ Working | **20** OpenGL ES 2.0 live themes integrated natively in **Wallpaper and style → Featured** with `Interactive` badges & official portrait thumbnails |
+| **Live Infinity Wallpapers (S8 / Note 8 / S9 / Note 9)** | ✅ Working | **20** OpenGL ES 2.0 live themes in **Wallpaper and style → Featured**; `2026.12.27.2` adds `CommandDriver` (`samsung.android.wallpaper.*`) + `TYPE_GYROSCOPE` fallback (Note 9 Lock/AOD/Sleep + gyro verified live) |
 | **Mobile Data (LTE / IMS)** | ✅ Working | Fixed `IRadio@1.4` `profileId` encoding (`T-Mobile CZ`, `rmnet_data2`, `ping 1.1.1.1` 0% loss, IMS IPv6 `VALID`) |
 | **Camera (Rear / Leica)** | ✅ Working | Leica Camera (`com.android.camera`) with Samsung Camera icon + Xiaomi libs (`CAMERA_RUNNING=OK`) |
 | **Optical FOD** | ✅ Working | Aligned to `Rect(445, 1931 - 634, 2120)` (`190×190`), `fod_lightd` running, `HAL deaths: 0` |
@@ -69,30 +70,30 @@
 
    **Linux / macOS / Git Bash**
    ```bash
-   cat OneUI9-S948B-raphael-2026.12.27.1.zip.* > OneUI9-S948B-raphael-2026.12.27.1.zip
+   cat OneUI9-S948B-raphael-2026.12.27.2.zip.* > OneUI9-S948B-raphael-2026.12.27.2.zip
    sha256sum -c SHA256SUMS.txt
    ```
 
    **Windows (PowerShell)**
    ```powershell
-   cmd /c copy /b OneUI9-S948B-raphael-2026.12.27.1.zip.* OneUI9-S948B-raphael-2026.12.27.1.zip
-   Get-FileHash OneUI9-S948B-raphael-2026.12.27.1.zip -Algorithm SHA256
+   cmd /c copy /b OneUI9-S948B-raphael-2026.12.27.2.zip.* OneUI9-S948B-raphael-2026.12.27.2.zip
+   Get-FileHash OneUI9-S948B-raphael-2026.12.27.2.zip -Algorithm SHA256
    ```
 
-3. Boot into **OrangeFox Recovery** (`raphael`) and flash `OneUI9-S948B-raphael-2026.12.27.1.zip` (uses built-in `/sbin/zstd`).
+3. Boot into **OrangeFox Recovery** (`raphael`) and flash `OneUI9-S948B-raphael-2026.12.27.2.zip` (uses built-in `/sbin/zstd`).
 4. **Hybrid installer options:**
    - **Interactive (manual flash):** Use **Volume Up = YES / Volume Down = NO** (8 s timeout → default) to choose ROM partitions, kernel `4.14.357` + `dtbo`, and cache wipe. Selections are saved to `/sdcard/oneui9_options.conf`.
    - **Unattended (OTA / repeat flash):** Automatically skips prompts when launched via `/cache/recovery/openrecoveryscript` or when `/sdcard/oneui9_options.conf` already exists.
 5. On a **clean install from another ROM**, run **Format Data → `yes`** before rebooting.
 
 <details>
-<summary><b>Checksums for <code>2026.12.27.1</code></b></summary>
+<summary><b>Checksums for <code>2026.12.27.2</code></b></summary>
 
 ```text
-b0e083eaa0897e4493a08e700b996d93ae6855a6381e15b567fa6cb5a98da445  OneUI9-S948B-raphael-2026.12.27.1.zip
-873fbaef2602318e93313bf8c9b9da9682c626b9b8550801126e92a35812d857  OneUI9-S948B-raphael-2026.12.27.1.zip.001
-8b2556dc02eb86a789ec25434b309d8bf03c6948da999c060d622f26f62b04f3  OneUI9-S948B-raphael-2026.12.27.1.zip.002
-c168ef07792bbebd8975a494d60664c1d5791b4bb1dfa1b256107bbd2b80560c  OneUI9-S948B-raphael-2026.12.27.1.zip.003
+d03479261579fc22cb4df81b8621cba777aa82b82cd35083621cd957e8c5bfd9  OneUI9-S948B-raphael-2026.12.27.2.zip
+84e4af1ed12a72ce541c9cfe7534bb063863b1f5b41005244d85ba2c6b7c1d00  OneUI9-S948B-raphael-2026.12.27.2.zip.001
+0241c0af3712bec7c9a516053115b953421ff0e850b2c37bef7e08fd6e8af6a3  OneUI9-S948B-raphael-2026.12.27.2.zip.002
+92c14fe5ac5de35ae226b4a358a124220c15b0f42911efb085d6ad567823d0fd  OneUI9-S948B-raphael-2026.12.27.2.zip.003
 ```
 
 </details>
@@ -109,6 +110,16 @@ The port ships a lightweight **One UI 9-styled updater** (`OneUI9Updater.apk`, p
 ---
 
 ## Technical Notes
+
+<details>
+<summary><b>Summary of Build #18 (<code>2026.12.27.2</code>) fixes</b></summary>
+
+- **Infinity Wallpapers (`Note 9`, `S9`, `Note 8`):** Ported `CommandDriver` + `Compat` + `AodKeepAlive` from S8, extended to handle One UI 9's `samsung.android.wallpaper.*` prefix (`goingtosleep`, `wakingup`, `keyguardgoingaway`) and `mGLSurfaceView` field fallback. Added `TYPE_GYROSCOPE` (`4`) fallback for nonexistent Samsung private gyro `0x1002b`, fixed `AlarmManager.setExact`/`Context.registerReceiver` to use `invoke-static` `Compat` helpers, removed unused `DebugCmdReceiver`, and removed the duplicate `SepWallpaperProvider` stub from Note 9. Verified live on `Note 9 Infinity Blue` (`SLEEP_LOCK` → `mode 0`, `AOD_START` → `mode 1`, `WAKE_LOCK` → `mode 2`, `registerGyro 20000us latency 0 -> true`).
+- **Media audio static & volume (`audio_policy_configuration_sec.xml`):** Live `AudioOut_1D` (`deep_buffer`) logged 267 FIFO underruns and flat `-7.4 dB` output across volume steps `1–8` on `AUDIO_FORMAT_PCM_24_BIT_PACKED` (`0x6`), and disassembly of `libaudiosaplus_sec_legacy.so::isFormatSupported()` (`bitmask 0x3a`, `cmp w0, #6`) confirmed `0x6` is explicitly rejected. Switched `primary output` and `deep_buffer` to `AUDIO_FORMAT_PCM_16_BIT` (`0x1`), matching `vendor/etc/audio_io_policy.conf` and `Speaker` `devicePort`.
+- **5-second Settings PIN prompt freeze (`lib.engmode.samsung.so`):** Live `ConfirmLockPassword` logcat showed a 5,003 ms main-thread block waiting for missing `vendor.samsung.hardware.security.engmode.ISehEngmode/default`. Patched `AServiceManager_getService@plt` (`0x11a40`, 16 bytes) to `mov x0, xzr; ret; nop; nop`.
+- **OTA Updater bump:** Bumped `ro.oneui9.build.date=2026.12.27.2` and `OneUI9Updater.apk` (`2026.12.27.2` / `versionCode=202612272`).
+
+</details>
 
 <details>
 <summary><b>Summary of Build #17 (<code>2026.12.27.1</code>) additions</b></summary>

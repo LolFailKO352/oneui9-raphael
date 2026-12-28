@@ -27,8 +27,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class UpdateChecker {
     public static final String DEFAULT_REPO = "LolFailKO352/oneui9-raphael";
-    public static final String DEFAULT_BUILD_DATE = "2026.12.27.1";
-    private static final String USER_AGENT = "OneUI9-Raphael-Updater/2026.12.27.1";
+    public static final String DEFAULT_BUILD_DATE = "2026.12.27.2";
+    private static final String USER_AGENT = "OneUI9-Raphael-Updater/2026.12.27.2";
 
     public static class AssetPart {
         public final String name;
